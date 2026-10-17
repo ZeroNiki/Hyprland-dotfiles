@@ -22,4 +22,3 @@ dashboard.section.buttons.val = {
 dashboard.section.footer.val = "🚀 Welcome to Neovim"
 
 alpha.setup(dashboard.opts)
-

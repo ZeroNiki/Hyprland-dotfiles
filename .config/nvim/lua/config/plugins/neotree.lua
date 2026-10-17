@@ -11,7 +11,7 @@ require("neo-tree").setup({
     icon = {
       folder_closed = "",
       folder_open = "",
-      folder_empty = "ﰊ",
+      folder_empty = "󰜌",
       default = "",
     },
     name = {
@@ -63,10 +63,10 @@ require("neo-tree").setup({
       hide_by_name = { "node_modules" },
       never_show = { ".DS_Store", "thumbs.db" },
     },
-    follow_current_file = true, -- Следить за открытым файлом
+    follow_current_file = { enabled = true }, -- Следить за открытым файлом (v3: таблица)
     group_empty_dirs = true,
   },
 })
 
-vim.keymap.set("n", "<leader>n", ":NeoTreeFocusToggle<CR>", { silent = true })
-vim.keymap.set("n", "<leader>i", ":NeoTreeFloatToggle<CR>", { silent = true })
+vim.keymap.set("n", "<leader>n", ":Neotree focus toggle<CR>", { silent = true })
+vim.keymap.set("n", "<leader>i", ":Neotree float toggle<CR>", { silent = true })

@@ -70,27 +70,18 @@ require("lazy").setup({
     },
 
 
-    -- Файловый менеджер
-    -- Neo-tree
+    -- Файловый менеджер (Neo-tree v3; полный конфиг в config/plugins/neotree.lua)
     {
-        "nvim-neo-tree/neo-tree.nvim",
-        branch = "v2.x",
-        dependencies = {
-          "nvim-lua/plenary.nvim",
-          "nvim-tree/nvim-web-devicons",
-          "MunifTanjim/nui.nvim",
-        },
-        config = function()
-          require("neo-tree").setup({
-            close_if_last_window = true,
-            window = { width = 30 },
-            filesystem = { follow_current_file = true, filtered_items = { hide_dotfiles = false } },
-          })
-        end
+      "nvim-neo-tree/neo-tree.nvim",
+      branch = "v3.x",
+      dependencies = {
+        "nvim-lua/plenary.nvim",
+        "nvim-tree/nvim-web-devicons",
+        "MunifTanjim/nui.nvim",
+      },
     },
 
-    -- Git signs
-    {"lewis6991/gitsigns.nvim", config = function() require("gitsigns").setup() end},
+    -- Git signs -> см. config/specs/git.lua
 
     -- Hop for fast motion
     -- {
@@ -136,6 +127,22 @@ require("lazy").setup({
             border = 'curved',      -- Скругленные края
           },
         })
+
+        -- Lazygit во floating-терминале (нужен установленный lazygit)
+        local Terminal = require("toggleterm.terminal").Terminal
+        local lazygit = Terminal:new({
+          cmd = "lazygit",
+          hidden = true,
+          direction = "float",
+          float_opts = { border = "curved" },
+        })
+        vim.keymap.set("n", "<leader>gg", function()
+          if vim.fn.executable("lazygit") == 0 then
+            vim.notify("lazygit не найден в PATH", vim.log.levels.WARN)
+            return
+          end
+          lazygit:toggle()
+        end, { desc = "Lazygit" })
       end
     },
 
@@ -150,14 +157,26 @@ require("lazy").setup({
           json = { "prettier" },
           html = { "prettier" },
           bash = { "shfmt" },
+          sh = { "shfmt" },
+          c = { "clang-format" },
+          cpp = { "clang-format" },
           markdown = { "prettier" },
           ["*"] = { "codespell" }, -- Ищет опечатки во всех типах файлов
         },
-        format_on_save = {
-          timeout_ms = 500,
-          lsp_fallback = true,
-        },
+        -- :FormatToggle выключает/включает автоформат при сохранении
+        format_on_save = function(bufnr)
+          if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+            return
+          end
+          return { timeout_ms = 1000, lsp_format = "fallback" }
+        end,
       },
+      init = function()
+        vim.api.nvim_create_user_command("FormatToggle", function()
+          vim.g.disable_autoformat = not vim.g.disable_autoformat
+          vim.notify("Автоформат: " .. (vim.g.disable_autoformat and "выключен" or "включен"))
+        end, { desc = "Toggle format on save" })
+      end,
     },
 
     -- Статус-бар
@@ -167,7 +186,7 @@ require("lazy").setup({
     { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
 
     -- Подсветка синтаксиса
-    { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" },
+    { "nvim-treesitter/nvim-treesitter", lazy = false, build = ":TSUpdate" },
 
     -- Neoscroll (плавный скролл)
     {
@@ -194,11 +213,9 @@ require("lazy").setup({
     },
 
     -- LSP + Mason + Completion
-    {
-      "williamboman/mason.nvim",
-      "williamboman/mason-lspconfig.nvim",
-      "neovim/nvim-lspconfig",
-    },
+    { "williamboman/mason.nvim" },
+    { "williamboman/mason-lspconfig.nvim" },
+    { "neovim/nvim-lspconfig" },
 
     {
       "hrsh7th/nvim-cmp",
@@ -214,7 +231,8 @@ require("lazy").setup({
 
     {
       "folke/todo-comments.nvim",
-      event = "BufReadPost",
+      event = { "BufReadPost", "BufNewFile" },
+      cmd = { "TodoTelescope", "TodoTrouble", "TodoQuickFix" },
       config = function()
         require("todo-comments").setup({
           signs = true, -- показывать в gutter
@@ -239,7 +257,7 @@ require("lazy").setup({
         vim.cmd([[
           augroup user_plugin_cursorword
             autocmd!
-            autocmd FileType NvimTree,lspsagafinder,dashboard,vista let b:cursorword = 0
+            autocmd FileType neo-tree,alpha,TelescopePrompt,Trouble,lspsagafinder,dashboard,vista let b:cursorword = 0
             autocmd WinEnter * if &diff || &pvw | let b:cursorword = 0 | endif
             autocmd InsertEnter * let b:cursorword = 0
             autocmd InsertLeave * let b:cursorword = 1
@@ -247,8 +265,17 @@ require("lazy").setup({
         ]])
       end
     },
+
+    -- Новые плагины лежат в lua/config/specs/*.lua (удалил файл = убрал группу плагинов)
+    { import = "config.specs" },
   },
 
   install = { colorscheme = { "habamax" } },
-  checker = { enabled = true },
+  checker = { enabled = true, notify = false },
+  change_detection = { notify = false },
+  performance = {
+    rtp = {
+      disabled_plugins = { "gzip", "tarPlugin", "tohtml", "tutor", "zipPlugin" },
+    },
+  },
 })

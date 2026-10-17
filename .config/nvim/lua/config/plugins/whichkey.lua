@@ -73,3 +73,10 @@ wk.add({
   { "<leader>s", group = "Search (Flash)" },
   { "<leader>ss", function() require("flash").jump() end, desc = "Flash Jump" }
 })
+
+-- ===== Названия групп для новых плагинов (дописано) =====
+wk.add({
+  { "<leader>g", group = "git" },
+  { "<leader>x", group = "diagnostics (trouble)" },
+  { "<leader>l", group = "lsp" },
+})

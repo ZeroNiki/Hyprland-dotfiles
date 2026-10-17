@@ -1,0 +1,925 @@
+==================================================
+FILE: ./init.lua
+==================================================
+-- Init
+require("config.options")
+require("config.keymaps")
+require("config.plugins")
+
+require("config.plugins.whichkey")
+require("config.plugins.alpha")
+require("config.plugins.neotree")
+require("config.plugins.lualine")
+require("config.plugins.telescope")
+require("config.plugins.treesitter")
+require("config.plugins.lsp")
+require("config.plugins.cmp")
+
+
+
+==================================================
+FILE: ./lazy-lock.json
+==================================================
+{
+  "Comment.nvim": { "branch": "master", "commit": "e30b7f2008e52442154b66f7c519bfd2f1e32acb" },
+  "LuaSnip": { "branch": "master", "commit": "0abc8f390b278c3b4aabc4c004ac8a088b65cf24" },
+  "alpha-nvim": { "branch": "main", "commit": "4ba26e41990c11620c96c0e1cff20eab65efde4a" },
+  "bufferline.nvim": { "branch": "main", "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3" },
+  "cmp-buffer": { "branch": "main", "commit": "b74fab3656eea9de20a9b8116afa3cfc4ec09657" },
+  "cmp-cmdline": { "branch": "main", "commit": "d126061b624e0af6c3a556428712dd4d4194ec6d" },
+  "cmp-nvim-lsp": { "branch": "main", "commit": "cbc7b02bb99fae35cb42f514762b89b5126651ef" },
+  "cmp-path": { "branch": "main", "commit": "c642487086dbd9a93160e1679a1327be111cbc25" },
+  "cmp_luasnip": { "branch": "master", "commit": "98d9cb5c2c38532bd9bdb481067b20fea8f32e90" },
+  "conform.nvim": { "branch": "master", "commit": "016802de402556da54c36bd7359b441266b01cdd" },
+  "flash.nvim": { "branch": "main", "commit": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a" },
+  "gitsigns.nvim": { "branch": "main", "commit": "851a051e2bd2caba97e23314c68d69f1b1cf5d19" },
+  "gruvbox.nvim": { "branch": "main", "commit": "154eb5ff5b96d0641307113fa385eaf0d36d9796" },
+  "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
+  "lualine.nvim": { "branch": "master", "commit": "221ce6b2d999187044529f49da6554a92f740a96" },
+  "mason-lspconfig.nvim": { "branch": "main", "commit": "e17625cdc8c2650787467398e02c5d63a2cde966" },
+  "mason.nvim": { "branch": "main", "commit": "2a6940af80375532e5e9e7c1f2fc6319a1b7a69d" },
+  "neo-tree.nvim": { "branch": "v2.x", "commit": "80dc74d081823649809f78370fa5b204aa9a853a" },
+  "neoscroll.nvim": { "branch": "master", "commit": "c8d29979cb0cb3a2437a8e0ae683fd82f340d3b8" },
+  "nui.nvim": { "branch": "main", "commit": "10fc361835c856ba4233ef5ea135b919bf3dce97" },
+  "nvim-autopairs": { "branch": "master", "commit": "430522f95fe4fb7c511ec64f8c1a90cc6a66c05c" },
+  "nvim-cmp": { "branch": "main", "commit": "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3" },
+  "nvim-lspconfig": { "branch": "master", "commit": "c59fc922f718fa055f69f5f3bc888f23211571eb" },
+  "nvim-treesitter": { "branch": "main", "commit": "e289100ff98969e118c702199d88b764ce9e7fdf" },
+  "nvim-web-devicons": { "branch": "master", "commit": "58447c1fca354bbf184425e4a8d01deecbd6f3c4" },
+  "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+  "smear-cursor.nvim": { "branch": "main", "commit": "f6cb57c342268177f719acc3968b9d8de3ecc969" },
+  "telescope.nvim": { "branch": "master", "commit": "40aedd8a68c78a656a10a8d62d80c54af59420fb" },
+  "todo-comments.nvim": { "branch": "main", "commit": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
+  "toggleterm.nvim": { "branch": "main", "commit": "50ea089fc548917cc3cc16b46a8211833b9e3c7c" },
+  "typr": { "branch": "main", "commit": "584e4ef34dea25a4035627794322f315b22d1253" },
+  "vim-cursorword": { "branch": "master", "commit": "371fdd7fa8817c28aa09d181cfcfa3c7ca29bf56" },
+  "volt": { "branch": "main", "commit": "620de1321f275ec9d80028c68d1b88b409c0c8b1" },
+  "which-key.nvim": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" }
+}
+
+
+
+==================================================
+FILE: ./lua/config/cmp.lua
+==================================================
+local cmp = require("cmp")
+
+cmp.setup({
+  snippet = {
+    expand = function(args)
+      require("luasnip").lsp_expand(args.body)
+    end,
+  },
+  mapping = cmp.mapping.preset.insert({
+    ["<C-Space>"] = cmp.mapping.complete(),
+    ["<CR>"] = cmp.mapping.confirm({ select = true }),
+    ["<Tab>"] = cmp.mapping.select_next_item(),
+    ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+  }),
+  sources = cmp.config.sources({
+    { name = "nvim_lsp" },
+    { name = "luasnip" },
+  }, {
+    { name = "buffer" },
+    { name = "path" },
+  }),
+})
+
+
+
+==================================================
+FILE: ./lua/config/keymaps.lua
+==================================================
+-- Лид-клавиша = пробел
+vim.g.mapleader = " "
+
+local map = vim.keymap.set
+
+-- Быстрый выход из insert
+map("i", "jj", "<Esc>")
+
+-- Навигация по окнам
+map("n", "<C-h>", "<C-w>h")
+map("n", "<C-j>", "<C-w>j")
+map("n", "<C-k>", "<C-w>k")
+map("n", "<C-l>", "<C-w>l")
+
+-- Удобный поиск
+map("n", "<leader>h", ":nohlsearch<CR>")
+
+-- Перемещение между буферами
+vim.keymap.set("n", "<S-h>", ":BufferLineCyclePrev<CR>", { silent = true })
+vim.keymap.set("n", "<S-l>", ":BufferLineCycleNext<CR>", { silent = true })
+
+-- Закрытие текущего буфера
+vim.keymap.set("n", "<C-q>", ":bdelete<CR>", { silent = true })
+
+-- For work with todo
+vim.keymap.set("n", "]t", ":TodoTelescope<CR>", { silent = true }) -- TODO
+vim.keymap.set("n", "[t", ":TodoTelescope<CR>", { silent = true }) -- предыдущий TODO
+vim.keymap.set("n", "<leader>ft", ":TodoTelescope<CR>", { silent = true }) -- все TODO через Telescope
+
+
+
+==================================================
+FILE: ./lua/config/lsp.lua
+==================================================
+-- Подключаем mason
+require("mason").setup()
+
+-- Автоматическая интеграция mason + lspconfig
+require("mason-lspconfig").setup({
+  ensure_installed = { "lua_ls", "pyright", "ts_ls" }, -- LSP сервера
+})
+
+-- Настройка LSP через lspconfig
+local lspconfig = require("lspconfig")
+
+-- Общие ключи
+local on_attach = function(_, bufnr)
+  local opts = { buffer = bufnr, noremap = true, silent = true }
+  vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+  vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+  vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+  vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+end
+
+-- capabilities для nvim-cmp
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+-- Подключаем сервера
+local servers = { "lua_ls", "pyright", "ts_ls" }
+for _, lsp in ipairs(servers) do
+  lspconfig[lsp].setup({
+    on_attach = on_attach,
+    capabilities = capabilities,
+  })
+end
+
+
+
+==================================================
+FILE: ./lua/config/lualine.lua
+==================================================
+require('lualine').setup({
+  options = {
+    theme = 'gruvbox',
+    section_separators = { left = '', right = '' },
+    component_separators = { left = '', right = '' },
+    icons_enabled = true,
+  },
+  sections = {
+    lualine_a = {'mode'},
+    lualine_b = {'branch', 'diff'},
+    lualine_c = {'filename'},
+    lualine_x = {'encoding', 'fileformat', 'filetype'},
+    lualine_y = {'progress'},
+    lualine_z = {'location'}
+  },
+  inactive_sections = {
+    lualine_a = {},
+    lualine_b = {},
+    lualine_c = {'filename'},
+    lualine_x = {'location'},
+    lualine_y = {},
+    lualine_z = {}
+  },
+  tabline = {},
+  extensions = {'neo-tree', 'quickfix'},
+})
+
+
+
+==================================================
+FILE: ./lua/config/neotree.lua
+==================================================
+require("neo-tree").setup({
+  close_if_last_window = true, -- Закрывать, если это последнее окно
+  popup_border_style = "rounded",
+  enable_git_status = true,    -- Показ git-статуса
+  enable_diagnostics = true,   -- Показ диагностик LSP
+  default_component_configs = {
+    indent = {
+      padding = 1,
+      indent_size = 2,
+    },
+    icon = {
+      folder_closed = "",
+      folder_open = "",
+      folder_empty = "ﰊ",
+      default = "",
+    },
+    name = {
+      trailing_slash = true,
+      use_git_status_colors = true,
+    },
+    git_status = {
+      symbols = {
+        added     = "+",
+        modified  = "~",
+        deleted   = "-",
+        renamed   = "→",
+        untracked = "?",
+        ignored   = "!",
+        unstaged  = "✗",
+        staged    = "✓",
+        conflict  = "",
+      }
+    },
+  },
+  window = {
+    position = "left",
+    width = 30,
+    mapping_options = {
+      noremap = true,
+      nowait = true,
+    },
+    mappings = {
+      ["<CR>"] = "open",
+      ["o"] = "open",
+      ["<C-s>"] = "open_split",
+      ["<C-v>"] = "open_vsplit",
+      ["<C-t>"] = "open_tabnew",
+      ["<BS>"] = "close_node",
+      ["<Esc>"] = "cancel",
+      ["a"] = "add",
+      ["d"] = "delete",
+      ["r"] = "rename",
+      ["y"] = "copy_to_clipboard",
+      ["x"] = "cut_to_clipboard",
+      ["p"] = "paste_from_clipboard",
+      ["<leader>e"] = "focus_preview",
+    },
+  },
+  filesystem = {
+    filtered_items = {
+      hide_dotfiles = false,
+      hide_gitignored = false,
+      hide_by_name = { "node_modules" },
+      never_show = { ".DS_Store", "thumbs.db" },
+    },
+    follow_current_file = true, -- Следить за открытым файлом
+    group_empty_dirs = true,
+  },
+})
+
+vim.keymap.set("n", "<leader>n", ":NeoTreeFocusToggle<CR>", { silent = true })
+vim.keymap.set("n", "<leader>i", ":NeoTreeFloatToggle<CR>", { silent = true })
+
+
+
+==================================================
+FILE: ./lua/config/options.lua
+==================================================
+-- Базовые опции Neovim
+local opt = vim.opt
+
+opt.clipboard = "unnamedplus"
+
+opt.number = true          -- Номера строк
+opt.relativenumber = true  -- Относительные номера
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.expandtab = true       -- Пробелы вместо табов
+opt.smartindent = true
+opt.wrap = false
+opt.termguicolors = true   -- Цвета в терминале
+opt.cursorline = true
+opt.scrolloff = 8
+opt.sidescrolloff = 8
+
+
+
+==================================================
+FILE: ./lua/config/plugins/alpha.lua
+==================================================
+local alpha = require("alpha")
+local dashboard = require("alpha.themes.dashboard")
+
+dashboard.section.header.val = {
+  " ███╗   ██╗██╗   ██╗██╗███╗   ███╗",
+  " ████╗  ██║██║   ██║██║████╗ ████║",
+  " ██╔██╗ ██║██║   ██║██║██╔████╔██║",
+  " ██║╚██╗██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+  " ██║ ╚████║ ╚████╔╝ ██║██║ ╚═╝ ██║",
+  " ╚═╝  ╚═══╝  ╚═══╝  ╚═╝╚═╝     ╚═╝",
+}
+
+dashboard.section.buttons.val = {
+  dashboard.button("e", "  New file", ":ene <BAR> startinsert<CR>"),
+  dashboard.button("f", "  Find file", ":Telescope find_files<CR>"),
+  dashboard.button("r", "  Recent files", ":Telescope oldfiles<CR>"),
+  dashboard.button("g", "  Find text", ":Telescope live_grep<CR>"),
+  dashboard.button("c", "  Config", ":e $MYVIMRC | :cd %:p:h<CR>"),
+  dashboard.button("q", "  Quit", ":qa<CR>"),
+}
+
+dashboard.section.footer.val = "🚀 Welcome to Neovim"
+
+alpha.setup(dashboard.opts)
+
+
+
+
+==================================================
+FILE: ./lua/config/plugins/cmp.lua
+==================================================
+-- TODO: test
+
+local cmp = require("cmp")
+
+cmp.setup({
+  snippet = {
+    expand = function(args)
+      require("luasnip").lsp_expand(args.body)
+    end,
+  },
+  mapping = cmp.mapping.preset.insert({
+    ["<C-Space>"] = cmp.mapping.complete(),
+    ["<CR>"] = cmp.mapping.confirm({ select = true }),
+    ["<Tab>"] = cmp.mapping.select_next_item(),
+    ["<S-Tab>"] = cmp.mapping.select_prev_item(),
+  }),
+  sources = cmp.config.sources({
+    { name = "nvim_lsp" },
+    { name = "luasnip" },
+  }, {
+    { name = "buffer" },
+    { name = "path" },
+  }),
+})
+
+
+
+==================================================
+FILE: ./lua/config/plugins/lsp.lua
+==================================================
+-- Подключаем mason
+require("mason").setup()
+
+-- Автоматическая интеграция mason + lspconfig
+require("mason-lspconfig").setup({
+  ensure_installed = {
+    "lua_ls",
+    "pyright",
+    "ts_ls",
+    "clangd",
+    "bashls",
+  }, -- LSP сервера
+})
+
+-- Общие ключи
+local on_attach = function(_, bufnr)
+  local opts = { buffer = bufnr, noremap = true, silent = true }
+  vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+  vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+  vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+  vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+end
+
+-- capabilities для nvim-cmp
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
+
+-- Подключаем сервера
+local servers = {
+  "lua_ls",
+  "pyright",
+  "ts_ls",
+  "clangd",
+  "bashls",
+}
+
+for _, server in ipairs(servers) do
+  vim.lsp.config(server, {
+    on_attach = on_attach,
+    capabilities = capabilities,
+  })
+  vim.lsp.enable(server)
+end
+
+
+
+==================================================
+FILE: ./lua/config/plugins/lualine.lua
+==================================================
+require('lualine').setup({
+  options = {
+    theme = 'gruvbox',
+    section_separators = { left = '', right = '' },
+    component_separators = { left = '', right = '' },
+    icons_enabled = true,
+  },
+  sections = {
+    lualine_a = {'mode'},
+    lualine_b = {'branch', 'diff'},
+    lualine_c = {'filename'},
+    lualine_x = {'encoding', 'fileformat', 'filetype'},
+    lualine_y = {'progress'},
+    lualine_z = {'location'}
+  },
+  inactive_sections = {
+    lualine_a = {},
+    lualine_b = {},
+    lualine_c = {'filename'},
+    lualine_x = {'location'},
+    lualine_y = {},
+    lualine_z = {}
+  },
+  tabline = {},
+  extensions = {'neo-tree', 'quickfix'},
+})
+
+
+
+==================================================
+FILE: ./lua/config/plugins/neotree.lua
+==================================================
+require("neo-tree").setup({
+  close_if_last_window = true, -- Закрывать, если это последнее окно
+  popup_border_style = "rounded",
+  enable_git_status = true,    -- Показ git-статуса
+  enable_diagnostics = true,   -- Показ диагностик LSP
+  default_component_configs = {
+    indent = {
+      padding = 1,
+      indent_size = 2,
+    },
+    icon = {
+      folder_closed = "",
+      folder_open = "",
+      folder_empty = "ﰊ",
+      default = "",
+    },
+    name = {
+      trailing_slash = true,
+      use_git_status_colors = true,
+    },
+    git_status = {
+      symbols = {
+        added     = "+",
+        modified  = "~",
+        deleted   = "-",
+        renamed   = "→",
+        untracked = "?",
+        ignored   = "!",
+        unstaged  = "✗",
+        staged    = "✓",
+        conflict  = "",
+      }
+    },
+  },
+  window = {
+    position = "left",
+    width = 30,
+    mapping_options = {
+      noremap = true,
+      nowait = true,
+    },
+    mappings = {
+      ["<CR>"] = "open",
+      ["o"] = "open",
+      ["<C-s>"] = "open_split",
+      ["<C-v>"] = "open_vsplit",
+      ["<C-t>"] = "open_tabnew",
+      ["<BS>"] = "close_node",
+      ["<Esc>"] = "cancel",
+      ["a"] = "add",
+      ["d"] = "delete",
+      ["r"] = "rename",
+      ["y"] = "copy_to_clipboard",
+      ["x"] = "cut_to_clipboard",
+      ["p"] = "paste_from_clipboard",
+      ["<leader>e"] = "focus_preview",
+    },
+  },
+  filesystem = {
+    filtered_items = {
+      hide_dotfiles = false,
+      hide_gitignored = false,
+      hide_by_name = { "node_modules" },
+      never_show = { ".DS_Store", "thumbs.db" },
+    },
+    follow_current_file = true, -- Следить за открытым файлом
+    group_empty_dirs = true,
+  },
+})
+
+vim.keymap.set("n", "<leader>n", ":NeoTreeFocusToggle<CR>", { silent = true })
+vim.keymap.set("n", "<leader>i", ":NeoTreeFloatToggle<CR>", { silent = true })
+
+
+
+==================================================
+FILE: ./lua/config/plugins/telescope.lua
+==================================================
+local telescope = require("telescope")
+
+telescope.setup({
+  defaults = {
+    layout_strategy = "horizontal",
+    layout_config = { width = 0.9, height = 0.8 },
+  },
+})
+
+-- Горячие клавиши
+vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Найти файл" })
+vim.keymap.set("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Греп по проекту" })
+vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Открытые буферы" })
+vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Поиск по help" })
+
+
+
+==================================================
+FILE: ./lua/config/plugins/treesitter.lua
+==================================================
+return {
+    "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    config = function()
+        local configs = require("nvim-treesitter.configs")
+        configs.setup({
+            ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "python" },
+            highlight = { enable = true },
+            indent = { enable = true },
+        })
+    end
+}
+
+
+
+==================================================
+FILE: ./lua/config/plugins/whichkey.lua
+==================================================
+local wk = require("which-key")
+
+wk.add({
+  -- ===== FILE =====
+  { "<leader>f", group = "file" },
+  { "<leader>ff", "<cmd>Telescope find_files<cr>", desc = "Find File" },
+  { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent Files" },
+  { "<leader>fn", "<cmd>enew<cr>", desc = "New File" },
+  { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Find TODOs" },
+
+  -- ===== BUFFERS =====
+  { "<leader>b", group = "buffers" },
+  { "<leader>bd", "<cmd>bdelete<cr>", desc = "Delete Buffer" },
+  { "<leader>bn", "<cmd>bnext<cr>", desc = "Next Buffer" },
+  { "<leader>bp", "<cmd>bprevious<cr>", desc = "Prev Buffer" },
+  { "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
+  { "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
+  { "<C-q>", "<cmd>bdelete<cr>", desc = "Close Buffer" },
+
+  -- ===== WINDOWS =====
+  { "<leader>w", group = "windows" },
+  { "<leader>w", proxy = "<c-w>", group = "windows" }, -- показывает все стандартные <C-w> бинды
+  { "<C-h>", "<C-w>h", desc = "Move Left" },
+  { "<C-j>", "<C-w>j", desc = "Move Down" },
+  { "<C-k>", "<C-w>k", desc = "Move Up" },
+  { "<C-l>", "<C-w>l", desc = "Move Right" },
+
+  -- ===== TODOS =====
+  { "<leader>t", group = "todo" },
+  { "]t", "<cmd>TodoTelescope<cr>", desc = "Next TODO" },
+  { "[t", "<cmd>TodoTelescope<cr>", desc = "Prev TODO" },
+  { "<leader>tt", "<cmd>TodoTelescope<cr>", desc = "Todo Telescope" },
+
+  -- ===== LSP =====
+  { "g", group = "LSP" },
+  { "gO", vim.lsp.buf.document_symbol, desc = "Document Symbols" },
+  { "grn", vim.lsp.buf.rename, desc = "Rename Symbol" },
+  { "gra", vim.lsp.buf.code_action, desc = "Code Action" },
+  { "grr", vim.lsp.buf.references, desc = "References" },
+  { "gri", vim.lsp.buf.implementation, desc = "Implementation" },
+  { "grt", vim.lsp.buf.type_definition, desc = "Type Definition" },
+  { "gd", vim.lsp.buf.definition, desc = "Goto Definition" },
+  { "gD", vim.lsp.buf.declaration, desc = "Goto Declaration" },
+  { "gs", vim.lsp.buf.signature_help, desc = "Signature Help" },
+  { "gx", "<cmd>!xdg-open <cfile><cr>", desc = "Open file/URL" },
+
+  -- Диагностика
+  { "[d", vim.diagnostic.goto_prev, desc = "Prev Diagnostic" },
+  { "]d", vim.diagnostic.goto_next, desc = "Next Diagnostic" },
+  { "<leader>ld", vim.diagnostic.open_float, desc = "Line Diagnostics" },
+  { "<leader>lq", vim.diagnostic.setloclist, desc = "Diagnostics List" },
+
+  -- ===== SEARCH =====
+  { "<leader>h", "<cmd>nohlsearch<cr>", desc = "Clear Highlight" },
+
+  -- ===== QUIT / WRITE =====
+  { "<leader>q", "<cmd>q<cr>", desc = "Quit", mode = { "n", "v" } },
+  { "<leader>w", "<cmd>w<cr>", desc = "Write", mode = { "n", "v" } },
+
+  -- ===== EXTRA =====
+  { "K", vim.lsp.buf.hover, desc = "Hover Docs" },
+  { "jj", "<Esc>", desc = "Exit Insert", mode = "i" }, -- твой быстрый выход
+
+  -- ===== Format =====
+  { "<leader>f", group = "File/Format" },
+  { "<leader>f", function() require("conform").format({ async = true, lsp_fallback = true }) end, desc = "Format file" },
+
+  -- ===== TERMINAL =====
+  { "<leader>t", group = "Terminal/Test" },
+  { "<leader>tt", "<cmd>ToggleTerm<cr>", desc = "Toggle Floating Terminal" },
+  
+  -- ===== Flash =====
+  { "<leader>s", group = "Search (Flash)" },
+  { "<leader>ss", function() require("flash").jump() end, desc = "Flash Jump" }
+})
+
+
+
+==================================================
+FILE: ./lua/config/telescope.lua
+==================================================
+local telescope = require("telescope")
+
+telescope.setup({
+  defaults = {
+    layout_strategy = "horizontal",
+    layout_config = { width = 0.9, height = 0.8 },
+  },
+})
+
+-- Горячие клавиши
+vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<CR>", { desc = "Найти файл" })
+vim.keymap.set("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Греп по проекту" })
+vim.keymap.set("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Открытые буферы" })
+vim.keymap.set("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Поиск по help" })
+
+
+
+==================================================
+FILE: ./lua/config/plugins.lua
+==================================================
+-- Bootstrap lazy.nvim
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system({
+    "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath
+  })
+  if vim.v.shell_error ~= 0 then
+    vim.api.nvim_echo({
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
+    }, true, {})
+    vim.fn.getchar()
+    os.exit(1)
+  end
+end
+vim.opt.rtp:prepend(lazypath)
+
+-- Лидеры
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+-- Настройка lazy.nvim
+require("lazy").setup({
+  spec = {
+    -- Тема
+    {
+      "ellisonleao/gruvbox.nvim",
+      priority = 1000,
+      config = function()
+        vim.o.background = "dark" -- или "light"
+        require("gruvbox").setup({})
+        vim.cmd("colorscheme gruvbox")
+      end,
+    },
+
+    {
+        "goolord/alpha-nvim",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+    },
+
+    {
+        "nvzone/typr",
+        dependencies = "nvzone/volt",
+        opts = {},
+        cmd = { "Typr", "TyprStats" },
+    }, 
+
+    {
+      "folke/which-key.nvim",
+      event = "VeryLazy",
+    },
+
+    {
+      "akinsho/bufferline.nvim",
+      dependencies = "nvim-tree/nvim-web-devicons",
+      config = function()
+        require("bufferline").setup({
+          options = {
+            mode = "buffers",
+            separator_style = "slant", -- варианты: "slant", "slope", "thick", "thin"
+            hover = { enabled = true, delay = 200, reveal = {'close'} },
+            show_buffer_close_icons = true,
+            show_close_icon = false,
+            always_show_bufferline = true,
+          }
+        })
+      end
+    },
+
+
+    -- Файловый менеджер
+    -- Neo-tree
+    {
+        "nvim-neo-tree/neo-tree.nvim",
+        branch = "v2.x",
+        dependencies = {
+          "nvim-lua/plenary.nvim",
+          "nvim-tree/nvim-web-devicons",
+          "MunifTanjim/nui.nvim",
+        },
+        config = function()
+          require("neo-tree").setup({
+            close_if_last_window = true,
+            window = { width = 30 },
+            filesystem = { follow_current_file = true, filtered_items = { hide_dotfiles = false } },
+          })
+        end
+    },
+
+    -- Git signs
+    {"lewis6991/gitsigns.nvim", config = function() require("gitsigns").setup() end},
+
+    -- Hop for fast motion
+    -- {
+    --    "phaazon/hop.nvim", branch = "v2", config = function()
+    --    require("hop").setup()
+    --    vim.api.nvim_set_keymap("n", "<leader><leader>s", ":HopWord<CR>", { silent = true })
+    --  end
+    --},
+    -- Flash.nvim (Замена Hop)
+    {
+      "folke/flash.nvim",
+      event = "VeryLazy",
+      opts = {},
+      keys = {
+        { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
+        { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+      },
+    },
+
+    -- Автоматические пары скобок
+    {
+      "windwp/nvim-autopairs",
+      event = "InsertEnter",
+      opts = {} -- эквивалентно require("nvim-autopairs").setup({})
+    },
+
+    -- Умное комментирование (gcc / gc)
+    {
+      "numToStr/Comment.nvim",
+      opts = {},
+      event = "VeryLazy",
+    },
+
+    -- Удобный терминал
+    {
+      "akinsho/toggleterm.nvim",
+      version = "*",
+      config = function()
+        require("toggleterm").setup({
+          open_mapping = [[<c-\>]], -- Открыть/закрыть терминал на Ctrl+\
+          direction = 'float',      -- Плавающее окно
+          float_opts = {
+            border = 'curved',      -- Скругленные края
+          },
+        })
+      end
+    },
+
+    -- Форматирование кода (замена null-ls)
+    {
+      "stevearc/conform.nvim",
+      opts = {
+        formatters_by_ft = {
+          lua = { "stylua" },
+          python = { "isort", "black" },
+          yaml = { "prettier" },
+          json = { "prettier" },
+          html = { "prettier" },
+          bash = { "shfmt" },
+          markdown = { "prettier" },
+          ["*"] = { "codespell" }, -- Ищет опечатки во всех типах файлов
+        },
+        format_on_save = {
+          timeout_ms = 500,
+          lsp_fallback = true,
+        },
+      },
+    },
+
+    -- Статус-бар
+    { "nvim-lualine/lualine.nvim", dependencies = { "nvim-tree/nvim-web-devicons" } },
+
+    -- Поиск и навигация
+    { "nvim-telescope/telescope.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
+
+    -- Подсветка синтаксиса
+    { "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" },
+
+    -- Neoscroll (плавный скролл)
+    {
+      "karb94/neoscroll.nvim",
+      config = function()
+        require('neoscroll').setup({
+          mappings = {'<C-u>', '<C-d>', '<C-b>', '<C-f>', '<C-y>', '<C-e>', 'zt', 'zz', 'zb'},
+          hide_cursor = true,          -- Скрывать курсор при скролле
+          stop_eof = true,             -- Останавливаться на конце файла
+          respect_scrolloff = false,   -- Учитывать scrolloff
+          cursor_scrolls_alone = true, -- Курсор двигается отдельно
+        })
+      end
+    },
+
+    -- Smear Cursor (эффект "тянущегося" курсора)
+    {
+      "sphamba/smear-cursor.nvim",
+      opts = {
+        smear_between_buffers = true,
+        smear_between_neighbor_lines = true,
+        cursor_color = "#fab387", -- Цвет под Gruvbox подходит отлично
+      },
+    },
+
+    -- LSP + Mason + Completion
+    {
+      "williamboman/mason.nvim",
+      "williamboman/mason-lspconfig.nvim",
+      "neovim/nvim-lspconfig",
+    },
+
+    {
+      "hrsh7th/nvim-cmp",
+      dependencies = {
+        "hrsh7th/cmp-nvim-lsp",
+        "hrsh7th/cmp-buffer",
+        "hrsh7th/cmp-path",
+        "hrsh7th/cmp-cmdline",
+        "L3MON4D3/LuaSnip",
+        "saadparwaiz1/cmp_luasnip",
+      },
+    },
+
+    {
+      "folke/todo-comments.nvim",
+      event = "BufReadPost",
+      config = function()
+        require("todo-comments").setup({
+          signs = true, -- показывать в gutter
+          keywords = {
+            FIX = { icon = " ", color = "error" },
+            TODO = { icon = " ", color = "info" },
+            HACK = { icon = " ", color = "warning" },
+            WARN = { icon = " ", color = "warning" },
+            NOTE = { icon = " ", color = "hint" },
+          },
+          highlight = {
+            keyword = "wide",
+            after = "",
+          },
+        })
+      end
+    },
+    {
+      "itchyny/vim-cursorword",
+      event = {"BufRead", "BufNewFile"},
+      config = function()
+        vim.cmd([[
+          augroup user_plugin_cursorword
+            autocmd!
+            autocmd FileType NvimTree,lspsagafinder,dashboard,vista let b:cursorword = 0
+            autocmd WinEnter * if &diff || &pvw | let b:cursorword = 0 | endif
+            autocmd InsertEnter * let b:cursorword = 0
+            autocmd InsertLeave * let b:cursorword = 1
+          augroup END
+        ]])
+      end
+    },
+  },
+
+  install = { colorscheme = { "habamax" } },
+  checker = { enabled = true },
+})
+
+
+
+==================================================
+FILE: ./lua/config/treesitter.lua
+==================================================
+require("nvim-treesitter.configs").setup({
+  ensure_installed = { "lua", "python", "javascript", "html", "css", "bash", "c", "hcl", "terraform"},
+  highlight = {
+    enable = true,
+  },
+  indent = {
+    enable = true,
+  },
+})
+
+
+
