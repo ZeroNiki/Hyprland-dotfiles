@@ -18,6 +18,7 @@ Plugin 'VundleVim/Vundle.vim'
 Plugin 'tpope/vim-fugitive'
 Plugin 'git://git.wincent.com/command-t.git'
 Plugin 'rstacruz/sparkup', {'rtp': 'vim/'}
+" Plugin 'ki11errabbit/vim-colemak-dh'
 
 "Smooth scroll
 Plugin 'psliwka/vim-smoothie'

@@ -1,10 +1,11 @@
 # Шрифты (укажите ваш любимый моноширинный шрифт и размер)
 theme = noctalia
 font-family = "JetBrainsMono Nerd Font"
-font-size = 15
+font-size = 18 
 font-style = "Regular"
 
 # Внешний вид и прозрачность
+background-opacity = 0.8
 
 # Настройки окна
 window-padding-x = 12

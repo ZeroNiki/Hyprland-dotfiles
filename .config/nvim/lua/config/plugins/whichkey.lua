@@ -17,20 +17,6 @@ wk.add({
   { "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
   { "<C-q>", "<cmd>bdelete<cr>", desc = "Close Buffer" },
 
-  -- ===== WINDOWS =====
-  { "<leader>w", group = "windows" },
-  { "<leader>w", proxy = "<c-w>", group = "windows" }, -- показывает все стандартные <C-w> бинды
-  { "<C-h>", "<C-w>h", desc = "Move Left" },
-  { "<C-j>", "<C-w>j", desc = "Move Down" },
-  { "<C-k>", "<C-w>k", desc = "Move Up" },
-  { "<C-l>", "<C-w>l", desc = "Move Right" },
-
-  -- ===== TODOS =====
-  { "<leader>t", group = "todo" },
-  { "]t", "<cmd>TodoTelescope<cr>", desc = "Next TODO" },
-  { "[t", "<cmd>TodoTelescope<cr>", desc = "Prev TODO" },
-  { "<leader>tt", "<cmd>TodoTelescope<cr>", desc = "Todo Telescope" },
-
   -- ===== LSP =====
   { "g", group = "LSP" },
   { "gO", vim.lsp.buf.document_symbol, desc = "Document Symbols" },
@@ -61,17 +47,17 @@ wk.add({
   { "K", vim.lsp.buf.hover, desc = "Hover Docs" },
   { "jj", "<Esc>", desc = "Exit Insert", mode = "i" }, -- твой быстрый выход
 
-  -- ===== Format =====
-  { "<leader>f", group = "File/Format" },
-  { "<leader>f", function() require("conform").format({ async = true, lsp_fallback = true }) end, desc = "Format file" },
+  -- ===== CODE =====
+  { "<leader>c", group = "code" },
+  { "<leader>cf", function() require("conform").format({ async = true, lsp_fallback = true }) end, desc = "Format file" },
 
   -- ===== TERMINAL =====
-  { "<leader>t", group = "Terminal/Test" },
+  { "<leader>t", group = "terminal" },
   { "<leader>tt", "<cmd>ToggleTerm<cr>", desc = "Toggle Floating Terminal" },
-  
-  -- ===== Flash =====
-  { "<leader>s", group = "Search (Flash)" },
-  { "<leader>ss", function() require("flash").jump() end, desc = "Flash Jump" }
+
+  -- ===== Flash / Search =====
+  { "<leader>s", group = "search" },
+  { "<leader>ss", function() require("flash").jump() end, desc = "Flash Jump" },
 })
 
 -- ===== Названия групп для новых плагинов (дописано) =====

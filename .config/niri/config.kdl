@@ -62,6 +62,13 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
+overview {
+    zoom 0.2
+    workspace-shadow {
+        off
+    }
+}
+
 // You can configure outputs by their name, which you can find
 // by running `niri msg outputs` while inside a niri instance.
 // The built-in laptop monitor is usually called "eDP-1".
@@ -274,8 +281,52 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // The wiki explains how to configure individual animations:
 // https://niri-wm.github.io/niri/Configuration:-Animations
 animations {
-    slowdown 1.5
+    slowdown 1.2
+
+    window-open {
+        duration-ms 130
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 110
+        curve "ease-out-quad"
+    }
+
+    workspace-switch {
+        spring damping-ratio=0.9 stiffness=900 epsilon=0.0001
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=800 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=0.9 stiffness=900 epsilon=0.0001
+    }
+
+    overview-open-close {
+        spring damping-ratio=0.85 stiffness=700 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    screenshot-ui-open {
+        duration-ms 100
+        curve "ease-out-quad"
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.7 stiffness=700 epsilon=0.0001
+    }
 }
+
 
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
@@ -287,6 +338,25 @@ animations {
 window-rule {
     clip-to-geometry false 
     draw-border-with-background false
+}
+
+window-rule {
+    match app-id="scratchpad"
+    open-floating true
+    default-window-height { fixed 500; }
+}
+
+window-rule {
+    match title=r#"^Picture-in-Picture$"#
+    open-floating true
+    default-floating-position x=20 y=20 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="com.mitchellh.ghostty"
+    background-effect {
+        blur true
+    }
 }
 
 window-rule {
@@ -325,7 +395,7 @@ window-rule {
 
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
-/-window-rule {
+window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
 }
@@ -345,6 +415,8 @@ binds {
     // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
 
+    Mod+Grave { spawn "ghostty" "--class=scratchpad"; }
+
     // Захват текущего окна
     // Mod+Ctrl+W { action set-dynamic-cast-window; }
     // Захват текущего монитора
@@ -356,7 +428,8 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-open launcher"; }
     Mod+B hotkey-overlay-title="Open Browser: firefox" { spawn "firefox"; }
-    Mod+Alt+L hotkey-overlay-title="Lock the Screen: noctalia-shell" { spawn-sh "noctalia msg session lock"; }
+    // Mod+Alt+L hotkey-overlay-title="Lock the Screen: noctalia-shell" { spawn-sh "noctalia msg session lock"; }
+    Mod+Shift+S hotkey-overlay-title="Lock the Screen: noctalia-shell" { spawn-sh "noctalia msg session lock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

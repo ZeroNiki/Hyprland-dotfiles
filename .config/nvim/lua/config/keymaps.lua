@@ -12,20 +12,12 @@ map("n", "<C-j>", "<C-w>j")
 map("n", "<C-k>", "<C-w>k")
 map("n", "<C-l>", "<C-w>l")
 
--- Удобный поиск
-map("n", "<leader>h", ":nohlsearch<CR>")
-
--- Перемещение между буферами
-vim.keymap.set("n", "<S-h>", ":BufferLineCyclePrev<CR>", { silent = true })
-vim.keymap.set("n", "<S-l>", ":BufferLineCycleNext<CR>", { silent = true })
-
--- Закрытие текущего буфера
-vim.keymap.set("n", "<C-q>", ":bdelete<CR>", { silent = true })
+-- Поиск и буферы (<leader>h, <leader>ft, <S-h>/<S-l>, <C-q>) настроены
+-- в lua/config/plugins/whichkey.lua — там же их описания для popup-меню.
 
 -- For work with todo
-vim.keymap.set("n", "]t", ":TodoTelescope<CR>", { silent = true }) -- TODO
-vim.keymap.set("n", "[t", ":TodoTelescope<CR>", { silent = true }) -- предыдущий TODO
-vim.keymap.set("n", "<leader>ft", ":TodoTelescope<CR>", { silent = true }) -- все TODO через Telescope
+vim.keymap.set("n", "]t", ":TodoTelescope<CR>", { silent = true, desc = "Next TODO" })
+vim.keymap.set("n", "[t", ":TodoTelescope<CR>", { silent = true, desc = "Prev TODO" })
 
 -- ======================================================================
 -- Дополнения под split-клавиатуру Sofle (всё выше не менялось).

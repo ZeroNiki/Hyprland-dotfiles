@@ -68,5 +68,7 @@ require("neo-tree").setup({
   },
 })
 
-vim.keymap.set("n", "<leader>n", ":Neotree focus toggle<CR>", { silent = true })
-vim.keymap.set("n", "<leader>i", ":Neotree float toggle<CR>", { silent = true })
+-- Сайдбар слева (position="left" задан в window выше)
+vim.keymap.set("n", "<leader>n", ":Neotree toggle<CR>", { silent = true, desc = "Neo-tree: сайдбар" })
+-- Плавающее окно поверх текста
+vim.keymap.set("n", "<leader>i", ":Neotree toggle float<CR>", { silent = true, desc = "Neo-tree: float" })
