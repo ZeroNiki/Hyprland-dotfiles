@@ -31,12 +31,13 @@ require("lazy").setup({
 	spec = {
 		-- Тема
 		{
-			"ellisonleao/gruvbox.nvim",
+			"sainnhe/everforest",
 			priority = 1000,
 			config = function()
 				vim.o.background = "dark" -- или "light"
-				require("gruvbox").setup({})
-				vim.cmd("colorscheme gruvbox")
+				-- та же палитра, что у DWL (home/theme/everforest.nix в nix-репо)
+				vim.g.everforest_background = "medium"
+				vim.cmd("colorscheme everforest")
 			end,
 		},
 
@@ -222,7 +223,7 @@ require("lazy").setup({
 			opts = {
 				smear_between_buffers = true,
 				smear_between_neighbor_lines = true,
-				cursor_color = "#fab387", -- Цвет под Gruvbox подходит отлично
+				cursor_color = "#a7c080", -- зелёный акцент Everforest
 			},
 		},
 

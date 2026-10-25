@@ -23,7 +23,7 @@ dashboard.section.buttons.val = {
   dashboard.button("q", "  Quit", ":qa<CR>"),
 }
 
--- Минималистичные цвета в тон gruvbox, без хардкода hex
+-- Минималистичные цвета в тон темы, без хардкода hex
 dashboard.section.header.opts.hl = "Function"
 dashboard.section.buttons.opts.inherit = { hl = "Keyword" }
 for _, button in ipairs(dashboard.section.buttons.val) do

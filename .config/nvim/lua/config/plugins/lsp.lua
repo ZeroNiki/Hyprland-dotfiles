@@ -13,9 +13,12 @@ local servers = {
   "jsonls",
 }
 
--- Автоматическая интеграция mason + lspconfig
+-- Автоматическая интеграция mason + lspconfig.
+-- ensure_installed пуст: на NixOS бинарники, скачанные mason, часто не
+-- запускаются (динамическая линковка), поэтому все серверы ставит Home
+-- Manager (home/home.nix в nix-репо) и vim.lsp.enable находит их в PATH.
 require("mason-lspconfig").setup({
-  ensure_installed = servers,
+  ensure_installed = {},
 })
 
 -- Диагностики: аккуратный вид, сортировка по важности
