@@ -10,7 +10,26 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
-    opts = {},
+    -- В options.lua wrap = false для всего; Markdown — это абзацы в одну
+    -- строку, поэтому здесь перенос по словам, с отступом как у начала
+    -- строки (списки, callout'ы). showbreak/breakindentopt — сочетание из
+    -- README плагина, при нём полоса callout'а продолжается на переносах.
+    init = function()
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("user_markdown_wrap", { clear = true }),
+        pattern = "markdown",
+        callback = function()
+          vim.wo[0][0].wrap = true
+          vim.wo[0][0].linebreak = true
+          vim.wo[0][0].breakindent = true
+          vim.wo[0][0].breakindentopt = ""
+          vim.wo[0][0].showbreak = "  "
+        end,
+      })
+    end,
+    opts = {
+      quote = { repeat_linebreak = true },
+    },
   },
 
   -- snacks требует lazy = false: модули подключаются при старте.
