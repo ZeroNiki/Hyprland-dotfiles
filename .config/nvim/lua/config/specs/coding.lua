@@ -19,7 +19,7 @@ return {
   -- Иконки типов в меню автодополнения
   { "hrsh7th/nvim-cmp", dependencies = { "onsails/lspkind.nvim" } },
 
-  -- Форматтеры для conform (stylua, isort, black, prettier, shfmt, codespell,
+  -- Форматтеры для conform (stylua, ruff, nixfmt, prettier, shfmt, codespell,
   -- clang-format) на NixOS ставит Home Manager: бинарники mason там часто не
   -- запускаются (динамическая линковка). Список пуст, плагин оставлен для
   -- ручной установки через :Mason, если что-то понадобится сверх этого.

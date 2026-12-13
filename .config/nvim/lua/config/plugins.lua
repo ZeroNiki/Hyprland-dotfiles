@@ -164,7 +164,8 @@ require("lazy").setup({
 			opts = {
 				formatters_by_ft = {
 					lua = { "stylua" },
-					python = { "isort", "black" },
+					python = { "ruff_organize_imports", "ruff_format" },
+					nix = { "nixfmt" },
 					yaml = { "prettier" },
 					json = { "prettier" },
 					html = { "prettier" },

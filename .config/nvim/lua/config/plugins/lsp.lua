@@ -5,12 +5,14 @@ require("mason").setup({ ui = { border = "rounded" } })
 local servers = {
   "lua_ls",
   "pyright",
+  "ruff", -- линтер Python (ruff server), форматирует conform
   "ts_ls",
   "clangd",
   "bashls",
   "terraformls",
   "yamlls",
   "jsonls",
+  "nixd",
 }
 
 -- Автоматическая интеграция mason + lspconfig.
@@ -64,12 +66,35 @@ vim.lsp.config("*", {
 })
 
 -- Настройки отдельных серверов
+-- clangd: индекс всего проекта в фоне и проверки clang-tidy прямо в диагностике
+vim.lsp.config("clangd", {
+  cmd = { "clangd", "--background-index", "--clang-tidy", "--header-insertion=never" },
+})
+
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       workspace = { checkThirdParty = false },
       completion = { callSnippet = "Replace" },
       hint = { enable = true },
+    },
+  },
+})
+
+-- nixd: пакеты и опции NixOS / Home Manager берутся из flake в /etc/nixos,
+-- так что автодополнение и hover знают ровно ту ревизию nixpkgs из flake.lock
+local flake = '(builtins.getFlake "/etc/nixos")'
+vim.lsp.config("nixd", {
+  settings = {
+    nixd = {
+      nixpkgs = { expr = "import " .. flake .. ".inputs.nixpkgs { }" },
+      formatting = { command = { "nixfmt" } },
+      options = {
+        nixos = { expr = flake .. ".nixosConfigurations.gigabyte-nixos.options" },
+        home_manager = {
+          expr = flake .. ".nixosConfigurations.gigabyte-nixos.options.home-manager.users.type.getSubOptions [ ]",
+        },
+      },
     },
   },
 })

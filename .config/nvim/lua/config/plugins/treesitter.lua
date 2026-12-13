@@ -7,10 +7,10 @@ if not ok then
 end
 
 ts.install({
-  "c", "lua", "vim", "vimdoc", "query", "python",
+  "c", "make", "printf", "lua", "vim", "vimdoc", "query", "python",
   "javascript", "typescript", "tsx", "html", "css",
   "bash", "json", "yaml", "markdown", "markdown_inline",
-  "hcl", "terraform", "regex",
+  "hcl", "terraform", "regex", "nix",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
