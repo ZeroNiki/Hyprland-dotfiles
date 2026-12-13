@@ -31,6 +31,27 @@ return {
     },
   },
 
+  -- Линтеры без LSP-сервера, их ошибки попадают в обычную диагностику.
+  -- hadolint ставит Home Manager (home/dev.nix в nix-репо)
+  {
+    "mfussenegger/nvim-lint",
+    -- по ft, а не по BufReadPost: на BufReadPost filetype ещё пустой
+    ft = { "dockerfile" },
+    config = function()
+      local lint = require("lint")
+      lint.linters_by_ft = {
+        dockerfile = { "hadolint" },
+      }
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
+        group = vim.api.nvim_create_augroup("nvim_lint", { clear = true }),
+        -- ignore_errors: без бинарника в PATH молчим, а не ругаемся на каждый буфер
+        callback = function() lint.try_lint(nil, { ignore_errors = true }) end,
+      })
+      -- буфер, на котором плагин загрузился, autocmd выше уже пропустил
+      lint.try_lint(nil, { ignore_errors = true })
+    end,
+  },
+
   -- Telescope: быстрый fzf-сортировщик и vim.ui.select через Telescope
   {
     "nvim-telescope/telescope.nvim",
