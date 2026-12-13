@@ -68,7 +68,8 @@ require("neo-tree").setup({
   },
 })
 
--- Сайдбар слева (position="left" задан в window выше)
-vim.keymap.set("n", "<leader>n", ":Neotree toggle<CR>", { silent = true, desc = "Neo-tree: сайдбар" })
+-- Сайдбар слева. Позиция указана явно: без неё :Neotree берёт последнюю
+-- использованную, и после <leader>i сайдбар тоже открывался бы float
+vim.keymap.set("n", "<leader>n", ":Neotree toggle left<CR>", { silent = true, desc = "Neo-tree: сайдбар" })
 -- Плавающее окно поверх текста
 vim.keymap.set("n", "<leader>i", ":Neotree toggle float<CR>", { silent = true, desc = "Neo-tree: float" })
