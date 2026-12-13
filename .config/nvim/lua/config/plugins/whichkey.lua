@@ -65,4 +65,5 @@ wk.add({
   { "<leader>g", group = "git" },
   { "<leader>x", group = "diagnostics (trouble)" },
   { "<leader>l", group = "lsp" },
+  { "<leader>d", group = "debug" },
 })
